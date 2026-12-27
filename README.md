@@ -6,6 +6,15 @@
 
 # Project 3: Collaboration and Competition
 
+![Train two agents to keep a tennis ball in play. Unity Tennis, actor and critic, evaluation.](docs/workflow.svg)
+
+Use uv and Python 3.14 for the local agent checks. The archived Unity environment and pretrained weights need the original setup below.
+
+```sh
+make setup
+make test
+```
+
 ### Introduction
 
 For this project, I have developed agent for the [Tennis](https://github.com/Unity-Technologies/ml-agents/blob/master/docs/Learning-Environment-Examples.md#tennis) environment.
@@ -79,4 +88,3 @@ python -m ipykernel install --user --name drlnd --display-name "drlnd"
 5. Before running code in a notebook, change the kernel to match the `drlnd` environment by using the drop-down `Kernel` menu. 
 
 6. After activating drlnd env run `source ./install.sh` for synchronizing with my env.
-

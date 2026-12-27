@@ -1,0 +1,11 @@
+[project]
+name = "udacity-tennis-agent"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["torch", "numpy"]
+
+[dependency-groups]
+dev = ["ruff", "pyrefly", "skylos"]
+
+[tool.uv]
+exclude-newer = "7 days"
