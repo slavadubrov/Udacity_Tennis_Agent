@@ -1,0 +1,15 @@
+[project]
+name = "udacity-tennis-agent"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["torch>=2.6", "requests", "numpy", "matplotlib", "pillow"]
+
+[dependency-groups]
+dev = ["ruff", "pyrefly", "skylos"]
+
+[tool.uv]
+exclude-newer = "7 days"
+
+
+[tool.uv.sources]
+pillow = { git = "https://github.com/python-pillow/Pillow.git", rev = "f1d7ae17507a9131ee5f7599dd045a6ef4d40e08" }
