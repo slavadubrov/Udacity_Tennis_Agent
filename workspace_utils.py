@@ -1,3 +1,4 @@
+import os
 import signal
 from contextlib import contextmanager
 
@@ -6,13 +7,13 @@ import requests
 DELAY = INTERVAL = 4 * 60  # interval time in seconds
 MIN_DELAY = MIN_INTERVAL = 2 * 60
 KEEPALIVE_URL = "https://nebula.udacity.com/api/v1/remote/keep-alive"
-TOKEN_URL = "http://metadata.google.internal/computeMetadata/v1/instance/attributes/keep_alive_token"
-TOKEN_HEADERS = {"Metadata-Flavor": "Google"}
 
 
 def _request_handler(headers):
     def _handler(signum, frame):
-        requests.request("POST", KEEPALIVE_URL, headers=headers)
+        requests.post(
+            KEEPALIVE_URL, headers=headers, timeout=10, allow_redirects=False
+        ).raise_for_status()
 
     return _handler
 
@@ -22,12 +23,15 @@ def active_session(delay=DELAY, interval=INTERVAL):
     """
     Example:
 
-    from workspace_utils import active session
+    from workspace_utils import active_session
 
     with active_session():
         # do long-running work here
     """
-    token = requests.request("GET", TOKEN_URL, headers=TOKEN_HEADERS).text
+    token = os.getenv("UDACITY_KEEP_ALIVE_TOKEN")
+    if not token:
+        yield
+        return
     headers = {"Authorization": "STAR " + token}
     delay = max(delay, MIN_DELAY)
     interval = max(interval, MIN_INTERVAL)
@@ -37,8 +41,8 @@ def active_session(delay=DELAY, interval=INTERVAL):
         signal.setitimer(signal.ITIMER_REAL, delay, interval)
         yield
     finally:
-        signal.signal(signal.SIGALRM, original_handler)
         signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, original_handler)
 
 
 def keep_awake(iterable, delay=DELAY, interval=INTERVAL):

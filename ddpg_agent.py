@@ -145,11 +145,16 @@ class Agent:
         torch.save(self.critic_local.state_dict(), "checkpoint_critic.pth")
 
     def load(self):
-        self.actor_local.load_state_dict(torch.load("checkpoint_actor.pth"))
-        self.actor_target.load_state_dict(torch.load("checkpoint_actor.pth"))
-
-        self.critic_local.load_state_dict(torch.load("checkpoint_critic.pth"))
-        self.critic_target.load_state_dict(torch.load("checkpoint_critic.pth"))
+        actor = torch.load(
+            "checkpoint_actor.pth", map_location=device, weights_only=True
+        )
+        critic = torch.load(
+            "checkpoint_critic.pth", map_location=device, weights_only=True
+        )
+        self.actor_local.load_state_dict(actor)
+        self.actor_target.load_state_dict(actor)
+        self.critic_local.load_state_dict(critic)
+        self.critic_target.load_state_dict(critic)
 
 
 class OUNoise:
