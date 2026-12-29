@@ -68,3 +68,5 @@ The run in the notebook used Python 3.6. The
 
 `make check` runs Ruff, Pyrefly, Skylos and the tests on Python 3.14. The oldest supported version is 3.12. `make help`
 lists every target.
+
+License: [MIT](LICENSE).
