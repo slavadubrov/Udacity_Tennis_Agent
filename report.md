@@ -16,7 +16,7 @@ It is the same my implementation of the algorithm, which I have used in the prev
 
 	- Hidden: (input, 256) - ReLU
 	- Hidden: (256, 128) - ReLU
-	- Output: (128, 4) - TanH
+	- Output: (128, 2) - TanH
 
 2. Critic
 
@@ -26,7 +26,7 @@ It is the same my implementation of the algorithm, which I have used in the prev
 
 ### Parameters used in agent:
 
-- replay buffer size: 2e-5
+- replay buffer size: 2e5
 - minibatch size: 128
 - discount factor: 0.99
 - tau (the coefficient of soft update of target parameters): 1e-3
