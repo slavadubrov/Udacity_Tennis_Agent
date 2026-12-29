@@ -56,7 +56,7 @@ between −1 and 1: move toward or away from the net, and jump.
    [macOS](https://s3-us-west-1.amazonaws.com/udacity-drlnd/P3/Tennis/Tennis.app.zip),
    [Windows](https://s3-us-west-1.amazonaws.com/udacity-drlnd/P3/Tennis/Tennis_Windows_x86_64.zip).
 2. Install the Python client `unityagents` 0.4. The original one needs Python 3.6. The copy in
-   [drlnd-banana-navigation](https://github.com/slavadubrov/drlnd-banana-navigation/tree/main/python) is changed for
+   [drlnd-banana-navigation](https://github.com/slavadubrov/drlnd-banana-navigation/tree/master/python) is changed for
    Python 3.12 and newer. It is tested with a fake simulation only.
 3. Set the path of the simulation in `Tennis.ipynb` and run the notebook.
 
